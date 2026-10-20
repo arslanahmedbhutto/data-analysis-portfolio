@@ -21,6 +21,8 @@ import matplotlib.pyplot as plt
 from common import style
 from common.style import BLUE, ORANGE, AQUA, MUTED
 
+import utils.transport
+import utils.session
 style.apply()
 pd.set_option("display.max_columns", 20)
 df = pd.read_csv("data/netflix_titles.csv")

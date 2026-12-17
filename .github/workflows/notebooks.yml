@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        analysis: [01-netflix-content, 02-student-performance, 03-ecommerce-churn-audit, 04-confectionery-sales]
+        analysis: [01-netflix-content, 02-student-performance, 03-ecommerce-churn-audit, 04-confectionery-sales, 05-stock-price-audit]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

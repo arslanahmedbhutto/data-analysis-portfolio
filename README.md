@@ -2,7 +2,7 @@
 
 ![notebooks](https://github.com/arslanahmedbhutto/data-analysis-portfolio/actions/workflows/notebooks.yml/badge.svg)
 
-Four end-to-end analyses with Python (pandas, matplotlib, SciPy, scikit-learn). Each one starts from a question, checks the data before trusting it, and ends with findings computed from the data, not typed in by hand. Every notebook is re-executed by CI on each push, so the outputs you see are the outputs the code produces.
+Five end-to-end analyses with Python (pandas, matplotlib, SciPy, scikit-learn). Each one starts from a question, checks the data before trusting it, and ends with findings computed from the data, not typed in by hand. Every notebook is re-executed by CI on each push, so the outputs you see are the outputs the code produces.
 
 | # | Analysis | Skills shown | Headline |
 |---|---|---|---|
@@ -10,6 +10,7 @@ Four end-to-end analyses with Python (pandas, matplotlib, SciPy, scikit-learn). 
 | 2 | [**Student exam scores**](02-student-performance) | Hypothesis tests, effect sizes, ANOVA, regression | Family income (lunch type) is the biggest gap: 11 points in math |
 | 3 | [**E-commerce churn audit**](03-ecommerce-churn-audit) | Data auditing, leakage, baselines, cross-validation | A "98% accurate" churn model just learned which city a customer lives in |
 | 4 | [**UK confectionery sales**](04-confectionery-sales) | Messy-data cleaning, business KPIs, seasonality | 74 rows had the wrong product; margin is the wrong target |
+| 5 | [**ToffeeNut stock prices**](05-stock-price-audit) | Time-series auditing, returns, volatility, drawdown | The last 4 years of the file are a copy of the first 4 |
 
 ---
 
@@ -71,6 +72,17 @@ Most of the work was cleaning. Each fix was proven from the data first:
 
 → [Notebook](04-confectionery-sales/analysis.ipynb)
 
+## 5. ToffeeNut stock prices: 4,018 trading days
+
+![The copied block](05-stock-price-audit/figures/copied_block.png)
+
+- **The file has four years of fake data.** 2018–2021 (999 rows) repeats 2006–2009 value for value, with every date exactly 12 years later. Taken at face value, it shows a 42% crash at the start of 2018.
+- **The real 2006–2017 series** falls 79% from its peak to 8.95 in November 2008 and only regains that peak in October 2014. It ends near 70, about 4.6% a year overall.
+- **2008 was the worst and most volatile year (−48%)**, and 2013 the best (+103%).
+- **Volume follows the size of the move, not the price.** The days with the largest 20% of moves trade 1.8× the volume of the quietest days. The original analysis correlated volume with the price level instead.
+
+→ [Notebook](05-stock-price-audit/analysis.ipynb)
+
 ---
 
 ## Repository layout
@@ -84,7 +96,8 @@ Most of the work was cleaning. Each fix was proven from the data first:
 │   └── figures/
 ├── 02-student-performance/  ...
 ├── 03-ecommerce-churn-audit/ ...
-└── 04-confectionery-sales/  ...
+├── 04-confectionery-sales/  ...
+└── 05-stock-price-audit/    ...
 ```
 
 ## Run it
@@ -104,6 +117,7 @@ cd 01-netflix-content && jupyter notebook analysis.ipynb
 - [Students Performance in Exams](https://www.kaggle.com/datasets/spscientist/students-performance-in-exams) (Kaggle, fictional data)
 - [E-commerce Customer Behavior](https://www.kaggle.com/datasets/uom190346a/e-commerce-customer-behavior-dataset) (Kaggle, synthetic)
 - Confectionery sales: training dataset used in a data-visualisation course I teach
+- ToffeeNut stock prices: training dataset from a programming-for-data-analytics course (fictional ticker)
 
 ## Related projects
 
